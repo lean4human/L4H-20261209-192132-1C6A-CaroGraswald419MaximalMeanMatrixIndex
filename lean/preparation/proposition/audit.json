@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d = 1 and d = 2 the expression is negative in ℤ. Dimension three is included and the proposed index there is 1.",
+      "clause": "greatest-index",
+      "conclusion": "The candidate is the signed integer 2d−5 and the claimed cutoff must be attained as a greatest admissible index.",
+      "definitions": "IsGreatest requires both membership of the proposed integer in the admissible set and an upper bound on every member of that set.",
+      "dependencies": "The target uses Mathlib order notation and the locally defined admissible set. The pinned TrureTuring result is used by the separate solution.",
+      "hypotheses": "The dimension is positive, and the admissible set imposes the entry-count bounds and the probability-vector inequality.",
+      "nonvacuity": "For each positive dimension index zero is admissible by the empty sums. The greatest-element assertion still demands membership of the proposed integer.",
+      "quantifiers": "Every positive integer dimension is quantified, with one proposed cutoff for the entire probability simplex in that dimension.",
+      "scope_and_credit": "Caro and Graswald state this formula in Conjecture 4.19 on page 18 without a lower threshold such as d ≥ 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coordinates are allowed, and the Lean convention 0 through d−1 reindexes the source convention 1 through d.",
+      "clause": "probability-simplex",
+      "conclusion": "Each vector satisfying both parts of the hypothesis is subject to the same inequality for the chosen entry count.",
+      "definitions": "Fin d indexes the d real coordinates, and its unqualified finite sum counts each coordinate once.",
+      "dependencies": "The finite sum uses Mathlib big operators and the probability conditions are written directly in the target.",
+      "hypotheses": "Every coordinate is nonnegative and the sum of all coordinates equals one, exactly as in the displayed source hypothesis.",
+      "nonvacuity": "A vector with a single coordinate equal to one and all others zero satisfies the hypothesis in every positive dimension.",
+      "quantifiers": "For each tested index, every function from Fin d to ℝ is tested under the stated simplex hypothesis.",
+      "scope_and_credit": "The domain comes from the displayed simplex in Conjecture 4.19. The source motivation normalizes squared singular values in Remark 4.18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal positions are present, a zero coordinate forces the corresponding geometric entries to zero, and distinct positions can share a value.",
+      "clause": "mean-entries",
+      "conclusion": "The target passes the two entry functions to their own topSum applications and adds the resulting sums.",
+      "definitions": "The arithmetic entry divides the sum of the two coordinates by two. The geometric entry takes the real square root of their product.",
+      "dependencies": "Real addition, real division and Mathlib Real.sqrt implement the displayed entry formulas on the source domain.",
+      "hypotheses": "The simplex gives nonnegative factors for every square root, including at pairs containing a zero coordinate.",
+      "nonvacuity": "In a positive dimension the position set is nonempty and both entry functions are defined on all d² ordered positions.",
+      "quantifiers": "For each probability vector the arithmetic and geometric functions give an entry at every ordered pair of coordinates.",
+      "scope_and_credit": "These are the two displayed matrices of Conjecture 4.19 following the triangle-inequality estimate in Remark 4.18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal values at different positions retain their multiplicities, and both a pair and its transpose are counted if selected.",
+      "clause": "ordered-entries",
+      "conclusion": "The two topSum applications may attain their maxima on different sets, implementing the separately sorted arithmetic and geometric prefixes.",
+      "definitions": "Taking the largest values with multiplicity equals maximizing the sum over position sets of that size. Any ordered list of positions realizing ties yields the same sum.",
+      "dependencies": "Mathlib Finset.powersetCard forms the set family and Finset.sup′ maximizes the real-valued sum over that finite nonempty family.",
+      "hypotheses": "The admitted count is at most d². The clipping by min in the helper therefore leaves the requested set size equal to m.",
+      "nonvacuity": "The powerset-cardinality family is nonempty, with exactly the empty set at count zero and the full set at count d².",
+      "quantifiers": "For each input function and count, the finite maximum ranges over every subset of ordered matrix positions of the prescribed size.",
+      "scope_and_credit": "The source refers to the kth largest entries of a and g respectively. The frozen prose spells out the ordered-position convention implicit in that wording.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 both sums are zero. At m = d² each sum includes every entry of its corresponding matrix.",
+      "clause": "prefix-sums",
+      "conclusion": "Each term is the sum of its own m largest entries, so their addition is the sum of two independently selected prefixes.",
+      "definitions": "The notation A_m(p) and G_m(p) makes the two source sums A and G explicit as functions of their common cutoff and vector.",
+      "dependencies": "The integer interval and toNat govern the counts. The finite maxima are computed through the locally defined Mathlib-based helper.",
+      "hypotheses": "Nonnegativity of the integer index makes toNat preserve its value. Its upper bound makes min leave that cardinality intact.",
+      "nonvacuity": "Every integer in the range determines an existing position family of the requested size, including both endpoints.",
+      "quantifiers": "Both prefix sums use the same selected count, with the count ranging over the integers between zero and the number of entries.",
+      "scope_and_credit": "The source writes the upper summation limit as h(d). The frozen version uses m for each candidate and retains the source cutoff as the final claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefixes give zero on the left at m = 0, and simplex vectors with zero coordinates are included.",
+      "clause": "universal-bound",
+      "conclusion": "The source uses a weak upper bound, so equality is allowed, and the comparison is made on the sum of the two prefixes.",
+      "definitions": "The left side adds the independently maximized arithmetic and geometric entry sums. The right side is the dimension coerced to ℝ.",
+      "dependencies": "The comparison uses Mathlib real order and the two local finite maxima. The definition depends only on the target imports.",
+      "hypotheses": "Both simplex constraints appear in the antecedent, with the entry-count bounds required separately for set membership.",
+      "nonvacuity": "The nonempty simplex gives a real family of inequalities to check even at positive dimensions where the proposed cutoff is inadmissible.",
+      "quantifiers": "For a fixed dimension and fixed candidate m, admissibility requires the inequality for every vector on the probability simplex.",
+      "scope_and_credit": "The universal inequality is the condition in the closing sentence of Conjecture 4.19. The channel determinant inequality motivates it in the adjacent text.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4af2f0e33e09ff5e744bf7bd531349e5ebfdec1ccb189a9e2a55926bfc08d394",
+  "repository": "lean4human/L4H-20261209-192132-1C6A-CaroGraswald419MaximalMeanMatrixIndex",
+  "reviewer_operation": "site-review-Ois6nqtCeoqCUN8e1Uz4LQg0C4e_ZMg_Y2LzbOydxsI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "We checked the complete display sequence and closing sentence of Conjecture 4.19 on page 18 of arXiv:2009.06666v3 against the frozen manuscript, the two decoded language versions and Target.lean. The review accounts for the dimension, the whole simplex, both entry formulas, independent ranking with multiplicity, the common count and both endpoints, the weak universal inequality, and the claimed greatest element 2d−5. The natural count range follows from taking prefixes of d² entries. The printed conjecture gives no higher dimension threshold. Remark 4.18 and page 19 place the estimate in its wider generator and channel context.",
+  "source_digest": "bf1074aa37b079200e91a51243a6b3d935ff601ec6c9765ad0f4c04b4b40e189",
+  "target_id": "proposition"
+}

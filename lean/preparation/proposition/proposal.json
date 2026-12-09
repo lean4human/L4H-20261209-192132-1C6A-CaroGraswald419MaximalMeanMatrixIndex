@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $d$, is $2d-5$ the greatest integer $m$ in $[0,d^2]$ for which\n$$\nA_m(p)+G_m(p)\\le d\n$$\nholds for every probability vector $p$ in dimension $d$?",
+      "id": "greatest-index",
+      "lean_fragment": "∀ d : ℕ, 0 < d → IsGreatest (CaroGraswald419.admissibleIndices d) (2 * (d : ℤ) - 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d$ be a positive integer. For each $p=(p_1,\\ldots,p_d)\\in\\mathbb{R}_{\\ge0}^d$ with $\\sum_{i=1}^d p_i=1$, form the two matrices",
+      "id": "probability-simplex",
+      "lean_fragment": "∀ p : Fin d → ℝ, (∀ i, 0 ≤ p i) ∧ (∑ i, p i) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{ij}=\\frac{p_i+p_j}{2},\\qquad g_{ij}=\\sqrt{p_ip_j}\\qquad (1\\le i,j\\le d).",
+      "id": "mean-entries",
+      "lean_fragment": "CaroGraswald419.topSum (fun ij => (p ij.1 + p ij.2) / 2) m.toNat +\n        CaroGraswald419.topSum (fun ij => Real.sqrt (p ij.1 * p ij.2)) m.toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_k^\\downarrow$ and $g_k^\\downarrow$ be the $k$-th largest entries after sorting the two matrices independently. Count every ordered position $(i,j)$, including diagonal positions and repeated values.",
+      "id": "ordered-entries",
+      "lean_fragment": "(f : Fin d × Fin d → ℝ) (m : ℕ) : ℝ :=\n  (Finset.univ.powersetCard (min m (d * d))).sup'\n    (Finset.powersetCard_nonempty.mpr (by simpa using Nat.min_le_right m (d * d)))\n    (fun s => ∑ ij ∈ s, f ij)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $0\\le m\\le d^2$, put\n$$\nA_m(p)=\\sum_{k=1}^{m}a_k^\\downarrow,\\qquad G_m(p)=\\sum_{k=1}^{m}g_k^\\downarrow,\n$$\nwith empty sums at $m=0$.",
+      "id": "prefix-sums",
+      "lean_fragment": "{m | 0 ≤ m ∧ m ≤ (d : ℤ) ^ 2 ∧\n    ∀ p : Fin d → ℝ, (∀ i, 0 ≤ p i) ∧ (∑ i, p i) = 1 →\n      CaroGraswald419.topSum (fun ij => (p ij.1 + p ij.2) / 2) m.toNat +\n        CaroGraswald419.topSum (fun ij => Real.sqrt (p ij.1 * p ij.2)) m.toNat ≤ (d : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_m(p)+G_m(p)\\le d\n$$\nholds for every probability vector $p$ in dimension $d$?",
+      "id": "universal-bound",
+      "lean_fragment": "∀ p : Fin d → ℝ, (∀ i, 0 ≤ p i) ∧ (∑ i, p i) = 1 →\n      CaroGraswald419.topSum (fun ij => (p ij.1 + p ij.2) / 2) m.toNat +\n        CaroGraswald419.topSum (fun ij => Real.sqrt (p ij.1 * p ij.2)) m.toNat ≤ (d : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4e62ebf84027227dd8ed37dea66d4628b7508f5d",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full printed maximal-index conjecture as a greatest-element assertion for each positive dimension. It represents each independently sorted prefix by a finite maximum over ordered matrix positions.",
+      "credit": "Matthias C. Caro and Benedikt R. Graswald state Conjecture 4.19. The fixed TrureTuring declaration establishes the proposed formula in dimensions at least five and the greatest index two in dimension three, which refutes the printed formula.",
+      "motivation": "Remark 4.18 separates two Ky Fan terms after normalizing the generator. The maximal index for the resulting mean-matrix estimate controls how many small singular values this estimate can contribute to the determinant criterion.",
+      "statement": "For every positive integer $d$, is $2d-5$ the greatest integer $m$ in $[0,d^2]$ for which\n$$\nA_m(p)+G_m(p)\\le d\n$$\nholds for every probability vector $p$ in dimension $d$?",
+      "title": "Caro–Graswald Conjecture 4.19 on the maximal index for the arithmetic and geometric mean matrices"
+    },
+    "zh": {
+      "contribution": "冻结目标逐个正整数维度陈述原文的最大索引猜想，要求候选索引是允许集合的最大元。两个矩阵的降序前缀分别用有序位置子集上的有限最大和表示。",
+      "credit": "猜想 4.19 由 Matthias C. Caro 与 Benedikt R. Graswald 提出。TrureTuring 固定声明证明维度至少为五时的原公式，并给出三维最大索引为二，从而否证原文的全称公式。",
+      "motivation": "注 4.18 先归一化生成元，再分别估计两个 Ky Fan 范数项。所得平均矩阵估计的最大索引，决定了这一步估计可在行列式必要判据中纳入多少个最小奇异值。",
+      "statement": "对每个正整数 $d$，$2d-5$ 是否是区间 $[0,d^2]$ 内满足下列性质的最大整数 $m$？对每个 $d$ 维概率向量 $p$，均有\n$$\nA_m(p)+G_m(p)\\le d.\n$$",
+      "title": "Caro–Graswald 猜想 4.19：算术平均与几何平均矩阵的最大索引"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192132-1C6A-CaroGraswald419MaximalMeanMatrixIndex",
+  "review_scope": {
+    "boundary_cases": "The count zero gives empty prefixes and the count d² gives full matrices. Integer subtraction keeps the negative candidates in dimensions one and two. The printed formula proposes one in dimension three.",
+    "correspondence": {
+      "conclusion": "At each positive dimension, the proposed signed integer 2d−5 belongs to the admissible set and is an upper bound for that set.",
+      "correspondence": "The displayed paper sums with upper limit h(d) become the expressions A_m(p) and G_m(p) at a candidate m. The pair type and powerset preserve all positions, and the universal Lean condition tests precisely the paper simplex.",
+      "definitions": "The two mean matrices have arithmetic and geometric entries on all ordered pairs. Each largest-entry sum is the maximum over all position subsets of the common cardinality, separately for each matrix.",
+      "hypotheses": "The dimension is a positive integer and the vector has d nonnegative real coordinates totaling one. An entry count lies between zero and d² inclusive.",
+      "reviewer": "site-review-Ois6nqtCeoqCUN8e1Uz4LQg0C4e_ZMg_Y2LzbOydxsI",
+      "scope": "The target formalizes the printed Conjecture 4.19 across positive dimensions. Remark 4.18 gives the surrounding generator optimization, and Corollary 4.16 gives the motivating channel inequality.",
+      "source_statement": "In arXiv:2009.06666v3, page 18, Conjecture 4.19 asks whether the greatest integer h(d) for which A + G ≤ d holds for every probability vector is 2d−5."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sets and sums, real square root, integer arithmetic and IsGreatest. The disproof separately imports the pinned TrureTuring declaration.",
+    "domains": "Dimensions use ℕ with a positivity premise, and entry counts use ℤ with a bound by d². Coordinate and sum values are real, with Fin d reindexing the paper coordinates.",
+    "nonvacuity": "For every positive d, the simplex contains a vector with one unit coordinate and all other coordinates zero. Zero is admissible for all these dimensions, and every permitted cardinality gives a nonempty selection family.",
+    "preparer": "site-publication-4e62ebf84027227dd8ed37dea66d4628b7508f5d",
+    "reviewer": "site-review-Ois6nqtCeoqCUN8e1Uz4LQg0C4e_ZMg_Y2LzbOydxsI",
+    "source_sha256": "bf1074aa37b079200e91a51243a6b3d935ff601ec6c9765ad0f4c04b4b40e189",
+    "target_digest": "5f7c68d3e54621585c56c8ff963a6c54a64fbac5fb3008d3b0766e11ddc6d972"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthias C. Caro",
+      "Benedikt R. Graswald"
+    ],
+    "locator": "arXiv:2009.06666v3, §4.2.2, Conjecture 4.19, printed and PDF p. 18. Remark 4.18 on the same page gives the Ky Fan reduction.",
+    "path": "README.md",
+    "prior_credit": "Caro and Graswald pose the formula in Conjecture 4.19. The fixed TrureTuring declaration MarkovianDivisibilityMaximalIndex.result gives the greatest index 2 in dimension 3 and proves the proposed formula for every dimension d ≥ 5. The three-dimensional assertion refutes the formula as printed.",
+    "revision": "4e62ebf84027227dd8ed37dea66d4628b7508f5d",
+    "sha256": "bf1074aa37b079200e91a51243a6b3d935ff601ec6c9765ad0f4c04b4b40e189"
+  },
+  "source_digest": "bf1074aa37b079200e91a51243a6b3d935ff601ec6c9765ad0f4c04b4b40e189",
+  "sources": {
+    "README.md": {
+      "sha256": "bf1074aa37b079200e91a51243a6b3d935ff601ec6c9765ad0f4c04b4b40e189"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The sum of the largest entries, with each ordered position counted separately. -/\nnoncomputable def CaroGraswald419.topSum {d : ℕ}\n    (f : Fin d × Fin d → ℝ) (m : ℕ) : ℝ :=\n  (Finset.univ.powersetCard (min m (d * d))).sup'\n    (Finset.powersetCard_nonempty.mpr (by simpa using Nat.min_le_right m (d * d)))\n    (fun s => ∑ ij ∈ s, f ij)\n\n/-- The admissible entry counts for the two independently sorted mean matrices. -/\ndef CaroGraswald419.admissibleIndices (d : ℕ) : Set ℤ :=\n  {m | 0 ≤ m ∧ m ≤ (d : ℤ) ^ 2 ∧\n    ∀ p : Fin d → ℝ, (∀ i, 0 ≤ p i) ∧ (∑ i, p i) = 1 →\n      CaroGraswald419.topSum (fun ij => (p ij.1 + p ij.2) / 2) m.toNat +\n        CaroGraswald419.topSum (fun ij => Real.sqrt (p ij.1 * p ij.2)) m.toNat ≤ (d : ℝ)}\n\n/-- Caro–Graswald, arXiv:2009.06666v3, Conjecture 4.19, p. 18. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d → IsGreatest (CaroGraswald419.admissibleIndices d) (2 * (d : ℤ) - 5)\n",
+    "state": "preparing",
+    "target_digest": "5f7c68d3e54621585c56c8ff963a6c54a64fbac5fb3008d3b0766e11ddc6d972"
+  },
+  "target_id": "proposition"
+}
