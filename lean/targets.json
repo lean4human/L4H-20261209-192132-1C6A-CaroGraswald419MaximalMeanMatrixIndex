@@ -24,6 +24,30 @@
           "value": "这个索引决定了沿用论文分别估计算术平均与几何平均的办法时，可在无穷小马尔可夫可分量子信道的行列式必要不等式中纳入多少个最小奇异值。"
         }
       },
+      "review": {
+        "boundary_cases": "The count zero gives empty prefixes and the count d² gives full matrices. Integer subtraction keeps the negative candidates in dimensions one and two. The printed formula proposes one in dimension three.",
+        "correspondence": {
+          "conclusion": "At each positive dimension, the proposed signed integer 2d−5 belongs to the admissible set and is an upper bound for that set.",
+          "correspondence": "The displayed paper sums with upper limit h(d) become the expressions A_m(p) and G_m(p) at a candidate m. The pair type and powerset preserve all positions, and the universal Lean condition tests precisely the paper simplex.",
+          "definitions": "The two mean matrices have arithmetic and geometric entries on all ordered pairs. Each largest-entry sum is the maximum over all position subsets of the common cardinality, separately for each matrix.",
+          "hypotheses": "The dimension is a positive integer and the vector has d nonnegative real coordinates totaling one. An entry count lies between zero and d² inclusive.",
+          "reviewer": "site-review-Ois6nqtCeoqCUN8e1Uz4LQg0C4e_ZMg_Y2LzbOydxsI",
+          "scope": "The target formalizes the printed Conjecture 4.19 across positive dimensions. Remark 4.18 gives the surrounding generator optimization, and Corollary 4.16 gives the motivating channel inequality.",
+          "source_statement": "In arXiv:2009.06666v3, page 18, Conjecture 4.19 asks whether the greatest integer h(d) for which A + G ≤ d holds for every probability vector is 2d−5."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite sets and sums, real square root, integer arithmetic and IsGreatest. The disproof separately imports the pinned TrureTuring declaration.",
+        "domains": "Dimensions use ℕ with a positivity premise, and entry counts use ℤ with a bound by d². Coordinate and sum values are real, with Fin d reindexing the paper coordinates.",
+        "evidence": {
+          "audit_sha256": "68dbcde658ce45b5329c345d9c6b9ab7c358a480b0084f6b1290ad8fe2aeadaa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4af2f0e33e09ff5e744bf7bd531349e5ebfdec1ccb189a9e2a55926bfc08d394"
+        },
+        "nonvacuity": "For every positive d, the simplex contains a vector with one unit coordinate and all other coordinates zero. Zero is admissible for all these dimensions, and every permitted cardinality gives a nonempty selection family.",
+        "preparer": "site-publication-4e62ebf84027227dd8ed37dea66d4628b7508f5d",
+        "reviewer": "site-review-Ois6nqtCeoqCUN8e1Uz4LQg0C4e_ZMg_Y2LzbOydxsI",
+        "source_sha256": "bf1074aa37b079200e91a51243a6b3d935ff601ec6c9765ad0f4c04b4b40e189",
+        "target_digest": "5f7c68d3e54621585c56c8ff963a6c54a64fbac5fb3008d3b0766e11ddc6d972"
+      },
       "source": {
         "authors": [
           "Matthias C. Caro",
@@ -35,7 +59,7 @@
         "revision": "4e62ebf84027227dd8ed37dea66d4628b7508f5d",
         "sha256": "bf1074aa37b079200e91a51243a6b3d935ff601ec6c9765ad0f4c04b4b40e189"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5f7c68d3e54621585c56c8ff963a6c54a64fbac5fb3008d3b0766e11ddc6d972"
     }
   }
