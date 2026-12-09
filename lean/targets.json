@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192132-1C6A-CaroGraswald419MaximalMeanMatrixIndex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$, is $2d-5$ the greatest integer $m$ in $[0,d^2]$ for which\n$$\nA_m(p)+G_m(p)\\le d\n$$\nholds for every probability vector $p$ in dimension $d$?",
+          "title": "Caro–Graswald Conjecture 4.19 on the maximal index for the arithmetic and geometric mean matrices",
+          "value": "The cutoff controls how many of the smallest singular values can enter the necessary determinant inequality for infinitesimally Markovian divisible quantum channels through the paper’s separate arithmetic and geometric estimates."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，$2d-5$ 是否是区间 $[0,d^2]$ 内满足下列性质的最大整数 $m$？对每个 $d$ 维概率向量 $p$，均有\n$$\nA_m(p)+G_m(p)\\le d.\n$$",
+          "title": "Caro–Graswald 猜想 4.19：算术平均与几何平均矩阵的最大索引",
+          "value": "这个索引决定了沿用论文分别估计算术平均与几何平均的办法时，可在无穷小马尔可夫可分量子信道的行列式必要不等式中纳入多少个最小奇异值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthias C. Caro",
+          "Benedikt R. Graswald"
+        ],
+        "locator": "arXiv:2009.06666v3, §4.2.2, Conjecture 4.19, printed and PDF p. 18. Remark 4.18 on the same page gives the Ky Fan reduction.",
+        "path": "README.md",
+        "prior_credit": "Caro and Graswald pose the formula in Conjecture 4.19. The fixed TrureTuring declaration MarkovianDivisibilityMaximalIndex.result gives the greatest index 2 in dimension 3 and proves the proposed formula for every dimension d ≥ 5. The three-dimensional assertion refutes the formula as printed.",
+        "revision": "4e62ebf84027227dd8ed37dea66d4628b7508f5d",
+        "sha256": "bf1074aa37b079200e91a51243a6b3d935ff601ec6c9765ad0f4c04b4b40e189"
+      },
+      "state": "preparing",
+      "target_digest": "5f7c68d3e54621585c56c8ff963a6c54a64fbac5fb3008d3b0766e11ddc6d972"
+    }
+  }
 }
